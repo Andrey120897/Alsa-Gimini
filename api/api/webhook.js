@@ -1,7 +1,9 @@
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     return res.status(200).send('OK');
-  }
+  }if (!req.body) {
+    return res.status(400).send('Bad Request');
+}
 
   const body = req.body || {};
   const session = body.session || {};
